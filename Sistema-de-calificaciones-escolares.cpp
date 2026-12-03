@@ -1,119 +1,44 @@
-// la funcion de este codigo es poder realizar una lista de calificaciones registrando
-// alumnos, calificaciones y promedios
+
+// La funcion de este codigo es poder realizar una lista de calificaciones registrando
+// alumnos, calificaciones y promedios.
+
+// create by Marrocas_067
 
 #include <iostream>
 #include <string>
+#include <limits>
 
 using namespace std;
 
-int main(){
+// PROTOTIPOS DE LAS FUNCIONES
+
+void mostrarMenu();
+int leerEntero(string mensaje, int min, int max);
+float leerCalificacion(int numero);
+float calcularPromedio(float suma, int n);
+string obtenerEstado(float promedio);
+void registrarEstudiante();
+
+
+int main() {
 
     int option;
 
-    do{
-        cout << "\nSistema de calificaciones escolares" << endl;
-        cout << "1. Ingresar calificaciones" << endl;
-        cout << "2. Ver informacion del programa" << endl;
-        cout << "3. Salir" << endl;
-        cout << "Ingrese una opcion: ";
+    do {
 
-        cin >> option;
+        mostrarMenu();
 
-        switch(option){
+        option = leerEntero("Ingrese una opcion: ", 1, 3);
 
-            case 1: {
+        switch (option) {
 
-                string nombres;
-                string apellidos;
-                int edad;
-                int cantidas_de_calificaciones;
-                float calificacion;
-                float suma = 0;
-                float promedio;
-                float calificacion_mayor = 0;
-                float calificacion_menor = 10;
-                int aprobadas = 0;
-                int reprobadas = 0;
-
-                // ------------------ Para capturar los datos del alumno ------------------------------------
-
-                cout << "\nNombre del alumno: ";
-                cin >> nombres;
-
-                cout << "Apellido del alumno: ";
-                cin >> apellidos;
-
-                cout << "Edad: ";
-                cin >> edad;
-
-                while (edad < 10 || edad > 100) {
-                    cout << "La edad es invalida" << endl;
-                    cout << "Ingrese la edad nuevamente: ";
-                    cin >> edad;
-                }
-
-                // ------------------ Para capturar las calificaciones del alumno ------------------------------------
-
-                cout << "Ingrese la cantidad de calificaciones: ";
-                cin >> cantidas_de_calificaciones;
-
-                if (cantidas_de_calificaciones <= 0) {
-                    cout << "La cantidad de calificaciones debe ser mayor a cero." << endl;
-                    break;
-                }
-
-                for (int i = 0; i < cantidas_de_calificaciones; i++) {
-
-                    cout << "Ingrese la calificacion #" << (i + 1) << ": ";
-                    cin >> calificacion;
-
-                    while (calificacion < 0 || calificacion > 10) {
-
-                        cout << "Calificacion invalida. Debe ser un numero entre 0 y 10." << endl;
-                        cin >> calificacion;
-                       
-                    }
-
-                    suma += calificacion;
-
-                    // Contar aprobadas y reprobadas
-                    if (calificacion < 6) {
-                        reprobadas++;
-                    } 
-                    else {
-                        aprobadas++;
-                    }
-
-                    // Encontrar calificacion mayor
-                    if (calificacion > calificacion_mayor) {
-                        calificacion_mayor = calificacion;
-                    }
-
-                    // Encontrar calificacion menor
-                    if (calificacion < calificacion_menor) {
-                        calificacion_menor = calificacion;
-                    }
-                }
-
-                // ------------------ Para calcular el promedio de las calificaciones ------------------------------------
-
-                promedio = suma / cantidas_de_calificaciones;
-
-                cout << "\n===== RESUMEN =====" << endl;
-                cout << "Estudiante: " << nombres << " " << apellidos << endl;
-                cout << "Edad: " << edad << " años" << endl;
-                cout << "Promedio: " << promedio << endl;
-                cout << "Calificacion mas alta: " << calificacion_mayor << endl;
-                cout << "Calificacion mas baja: " << calificacion_menor << endl;
-                cout << "Calificaciones aprobatorias: " << aprobadas << endl;
-                cout << "Calificaciones reprobatorias: " << reprobadas << endl;
-
+            case 1:
+                registrarEstudiante();
                 break;
-            }
 
             case 2:
 
-               cout << "\n=== INFORMACION DEL PROGRAMA ===" << endl;
+                cout << "\n=== INFORMACION DEL PROGRAMA ===" << endl;
                 cout << "Este programa permite registrar los datos de un estudiante." << endl;
                 cout << "Permite ingresar una cantidad variable de calificaciones," << endl;
                 cout << "calcular el promedio, contar aprobadas y reprobadas," << endl;
@@ -127,13 +52,212 @@ int main(){
                 cout << "Saliendo del programa..." << endl;
 
                 break;
-
-            default:
-
-                cout << "Opcion invalida, intente de nuevo." << endl;
         }
 
-    } while(option != 3);
+    } while (option != 3);
 
     return 0;
+}
+
+
+// DEFINICION DE LAS FUNCIONES
+
+
+// 1. Funcion para mostrar el menu
+void mostrarMenu() {
+
+    cout << "\nSistema de calificaciones escolares" << endl;
+    cout << "1. Ingresar calificaciones" << endl;
+    cout << "2. Ver informacion del programa" << endl;
+    cout << "3. Salir" << endl;
+
+}
+
+
+// 2. Funcion para solicitar y validar numeros enteros
+int leerEntero(string mensaje, int min, int max) {
+
+    int valor;
+
+    cout << mensaje;
+
+    while (!(cin >> valor) || valor < min || valor > max) {
+
+        cout << "Entrada invalida. Ingrese un numero entero entre "
+             << min << " y " << max << ": ";
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    }
+
+    return valor;
+
+}
+
+
+// 3. Funcion para solicitar y validar calificaciones
+float leerCalificacion(int numero) {
+
+    float calificacion;
+
+    cout << "Ingrese la calificacion #" << numero << ": ";
+
+    while (!(cin >> calificacion) || calificacion < 0 || calificacion > 10) {
+
+        cout << "Calificacion invalida. Debe ser un numero entre 0 y 10: ";
+
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+
+    }
+
+    return calificacion;
+
+}
+
+
+// 4. Funcion para calcular el promedio
+float calcularPromedio(float suma, int n) {
+
+    return suma / n;
+
+}
+
+
+// 5. Funcion para determinar el estado del estudiante
+string obtenerEstado(float promedio) {
+
+    if (promedio >= 9) {
+
+        return "EXCELENTE";
+
+    }
+    else if (promedio >= 6) {
+
+        return "APROBADO";
+
+    }
+    else {
+
+        return "REPROBADO";
+
+    }
+
+}
+
+
+// 6. Funcion para registrar un estudiante
+void registrarEstudiante() {
+
+    string nombres;
+    string apellidos;
+
+    int edad;
+    int cantidad_de_calificaciones;
+
+    float calificacion;
+    float suma = 0;
+    float promedio;
+
+    float calificacion_mayor = 0;
+    float calificacion_menor = 10;
+
+    int aprobadas = 0;
+    int reprobadas = 0;
+
+
+    // CAPTURAR LOS DATOS DEL ALUMNO
+
+    cout << "\nNombre del alumno: ";
+    cin >> nombres;
+
+    cout << "Apellido del alumno: ";
+    cin >> apellidos;
+
+    edad = leerEntero("Edad: ", 10, 100);
+
+
+    // CAPTURAR LAS CALIFICACIONES
+
+    cantidad_de_calificaciones = leerEntero(
+        "Ingrese la cantidad de calificaciones: ",
+        1,
+        numeric_limits<int>::max()
+    );
+
+
+    for (int i = 0; i < cantidad_de_calificaciones; i++) {
+
+        calificacion = leerCalificacion(i + 1);
+
+        suma += calificacion;
+
+
+        // CONTAR APROBADAS Y REPROBADAS
+
+        if (calificacion < 6) {
+
+            reprobadas++;
+
+        }
+        else {
+
+            aprobadas++;
+
+        }
+
+
+        // ENCONTRAR CALIFICACION MAYOR
+
+        if (calificacion > calificacion_mayor) {
+
+            calificacion_mayor = calificacion;
+
+        }
+
+
+        // ENCONTRAR CALIFICACION MENOR
+
+        if (calificacion < calificacion_menor) {
+
+            calificacion_menor = calificacion;
+
+        }
+
+    }
+
+
+    // CALCULAR EL PROMEDIO
+
+    promedio = calcularPromedio(suma, cantidad_de_calificaciones);
+
+
+ // MOSTRAR RESUMEN
+
+cout << "\n\033[1;33m===== RESUMEN =====\033[0m" << endl;
+
+cout << "\033[36mEstudiante: \033[0m"
+     << nombres << " " << apellidos << endl;
+
+cout << "\033[36mEdad: \033[0m"
+     << edad << " años" << endl;
+
+cout << "\033[36mPromedio: \033[0m"
+     << "\033[32m" << promedio << "\033[0m" << endl;
+
+cout << "\033[36mEstado: \033[0m"
+     << "\033[32m" << obtenerEstado(promedio) << "\033[0m" << endl;
+
+cout << "\033[36mCalificacion mas alta: \033[0m"
+     << calificacion_mayor << endl;
+
+cout << "\033[36mCalificacion mas baja: \033[0m"
+     << calificacion_menor << endl;
+
+cout << "\033[36mCalificaciones aprobatorias: \033[0m"
+     << aprobadas << endl;
+
+cout << "\033[36mCalificaciones reprobatorias: \033[0m"
+     << "\033[31m" << reprobadas << "\033[0m" << endl;
 }
